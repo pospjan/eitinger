@@ -1,0 +1,172 @@
+body {
+  font-family: "futura-pt", sans-serif;
+  color: #1a171b; }
+
+h1, h2, h3 {
+  margin: 0;
+  padding: 0;
+  margin-bottom: 10px; }
+
+a {
+  color: #1a171b; }
+  a:hover {
+    text-decoration: none; }
+
+body {
+  margin: 0; }
+
+#main {
+  width: 960px;
+  margin: 0 auto; }
+
+#header {
+  height: 165px;
+  margin-bottom: 30px;
+  position: relative; }
+  #header #logo {
+    display: block;
+    width: 199px;
+    height: 123px;
+    position: relative;
+    text-indent: -1000px;
+    overflow: hidden;
+    position: absolute;
+    bottom: 0;
+    padding: 0;
+    margin: 0; }
+    #header #logo span {
+      display: block;
+      width: 199px;
+      height: 123px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-image: url("../img/logo.png"); }
+  #header #menu li {
+    float: left;
+    list-style: none; }
+    #header #menu li a {
+      text-decoration: none;
+      color: white;
+      height: 28px;
+      line-height: 28px;
+      font-weight: bold;
+      display: block;
+      font-size: 14px;
+      padding: 0 18px; }
+    #header #menu li.menu-item-29 a {
+      padding-left: 10px; }
+    #header #menu li.current-page-ancestor a, #header #menu li.current-menu-item a {
+      color: #cf351c; }
+  #header #menu ul {
+    background-color: #1a171b;
+    height: 28px;
+    position: absolute;
+    padding: 0;
+    margin: 0;
+    width: 720px;
+    bottom: 0; }
+  #header #menu .lang {
+    position: absolute;
+    height: 28px;
+    line-height: 28px;
+    bottom: 0;
+    font-weight: bold;
+    right: 10px;
+    color: white !important; }
+    #header #menu .lang a {
+      color: white !important;
+      text-decoration: none; }
+    #header #menu .lang strong {
+      color: #cf351c; }
+  #header .rightCol {
+    background-image: url("../img/2012.jpg");
+    background-repeat: no-repeat;
+    background-position: top right;
+    height: 165px; }
+
+#footer {
+  text-color: gray;
+  margin: 15px 0;
+  padding-top: 30px;
+  width: 100%;
+  overflow: hidden; }
+  #footer p {
+    margin-bottom: 10px;
+    font-size: 15px; }
+  #footer a {
+    display: block;
+    width: 80px;
+    font-weight: bold;
+    padding: 0;
+    height: 28px;
+    line-height: 28px;
+    color: white;
+    float: left;
+    background-color: black;
+    text-align: center;
+    text-decoration: none;
+    margin-right: 20px; }
+
+.leftCol {
+  width: 190px;
+  margin-right: 40px;
+  float: left; }
+
+.rightCol {
+  width: 720px;
+  float: right; }
+
+.page h1 {
+  font-size: 24px; }
+.page h2 {
+  font-size: 22px; }
+.page h2 {
+  font-size: 19px; }
+.page .entry-content {
+  font-size: 17px; }
+  .page .entry-content .alignright .wp-caption-text,
+  .page .entry-content .alignleft .wp-caption-text {
+    text-align: center;
+    text-size: 13px;
+    margin-top: 0;
+    padding-top: 0; }
+  .page .entry-content .alignright {
+    float: right; }
+  .page .entry-content .alignleft {
+    float: left; }
+.page .leftCol h2 {
+  font-size: 24px; }
+.page .leftCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-top: 0px; }
+  .page .leftCol ul a {
+    color: black;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold; }
+  .page .leftCol ul li {
+    line-height: 25px;
+    padding-bottom: 17px; }
+    .page .leftCol ul li.current-menu-item a {
+      color: #cf351c; }
+
+#hp {
+  font-size: 18px; }
+  #hp h2 {
+    font-size: 20px; }
+  #hp .kdoje {
+    width: 250px;
+    float: left; }
+  #hp .vyroci {
+    margin-left: 380px; }
+    #hp .vyroci ul {
+      padding: 0;
+      margin: 0;
+      margin-bottom: 30px; }
+      #hp .vyroci ul li {
+        list-style: none; }
+
+/*# sourceMappingURL=eitinger.css.map */
