@@ -11,28 +11,17 @@
 - The homepage, every main-menu page and every page in the per-section left sidebar menus
   (the site's submenus), plus the two footer pages (Partneři, Kontakty): 28 pages in total.
 - **No blog articles.** The homepage is a landing page. The site has exactly one post (the
-  default "Hello world!" from 2012), which nothing links to, so `clanky/` does not exist and
-  `.htaccess` has no article rule.
-- Not archived: the English version (http://en.eitinger.cz, linked as an absolute URL),
-  feeds, and category/tag/author archives.
+  default "Hello world!" from 2012), which nothing links to, so `clanky/` does not exist.
+- Not archived here: feeds and category/tag/author archives. The English version is in `en/`.
 
 ## File map
 
-| Clean URL (original path) | File |
-|---|---|
-| `/` | `index.html` |
-| `/leo-eitinger` | `leo-eitinger.html` |
-| `/leo-eitinger/eitingerovi` | `leo-eitinger-eitingerovi.html` |
-| `/leo-eitinger/leo-eitinger-110` | `leo-eitinger-leo-eitinger-110.html` |
-| `/leo-eitinger/100-vyroci/{program,bysta,konference,kolokvium,filmovy-cyklus,knizka,vystava,media}` | `leo-eitinger-100-vyroci-<x>.html` |
-| `/100-vyroci/<x>` (old path; the live site 301'd it) | same files as above |
-| `/holocaust-na-tisnovsku` | `holocaust-na-tisnovsku.html` |
-| `/holocaust-na-tisnovsku/{soa,zide-na-tisnovsku-ve-40-letech,baro-murdaripen,romove-na-tisnovsku-ve-40-letech,vystava-zapomenuta-sousedstvi,zprava-o-zapomenutych-sousedstvich}` | `holocaust-na-tisnovsku-<x>.html` |
-| `/velka-valka` | `velka-valka.html` |
-| `/velka-valka/{seznam-obeti,fotografie,kronika-valecnych-let,vystava-velka-valka}` | `velka-valka-<x>.html` |
-| `/nansenhjelpen` | `nansenhjelpen.html` |
-| `/nansenhjelpen/vystava-nansenova-nadace` | `nansenhjelpen-vystava-nansenova-nadace.html` |
-| `/partneri`, `/kontakty` | `partneri.html`, `kontakty.html` |
+Each page lives at `<original path>/index.html`, so the original clean URLs work on any static
+host (for example `/leo-eitinger/100-vyroci/bysta` → `leo-eitinger/100-vyroci/bysta/index.html`;
+GitHub Pages redirects the URL without a trailing slash to the one with it).
+
+- `100-vyroci/<x>/index.html`: old paths that the live site 301'd to `/leo-eitinger/100-vyroci/<x>`.
+  GitHub Pages can't send HTTP redirects, so these are `<meta http-equiv="refresh">` stubs.
 
 - `assets/…` mirrors `wp-content/` (for example `wp-content/uploads/2012/09/x.jpg` becomes
   `assets/uploads/2012/09/x.jpg`). The WP core block stylesheet is at `assets/wp-includes/…`.
@@ -54,12 +43,10 @@
 
 ## Serving
 
-Serving requires **Apache** with `mod_rewrite` and `AllowOverride All`, **at the domain
-root**, because links are root-relative. `.htaccess` rewrites clean URLs internally, with
-`[END]` and no redirects. Unknown URLs return 404.
-
-`file://` and `php -S` will **not** work: neither resolves the clean URLs, because `php -S`
-ignores `.htaccess`.
+Hosted on **GitHub Pages** at **https://eitinger.cz/** (branch `main`, folder `/`; `CNAME` holds
+the domain). `.nojekyll` turns Jekyll off, which is required: Jekyll would skip `assets/_ext/`.
+Links are root-relative, so the site must be served at the domain root. Locally:
+`php -S localhost:8000` (or `python3 -m http.server`) from the repository root.
 
 ## Known gaps
 
@@ -80,6 +67,6 @@ ignores `.htaccess`.
 
 ## English version
 
-`en/` is a separate archive of https://en.eitinger.cz/ (a separate WordPress install), meant
-to be deployed as the document root of en.eitinger.cz. See `en/README.md`. Do not deploy it
-inside this site: it has its own root-relative links and its own `.htaccess`.
+`en/` is the archive of https://en.eitinger.cz/ (a separate WordPress install), served at
+https://eitinger.cz/en/. Its root-relative links were prefixed with `/en/`, and the CZ|EN switch
+on both versions links to `/` and `/en/`. See `en/README.md`.

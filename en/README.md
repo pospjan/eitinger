@@ -5,7 +5,7 @@
 - **Why:** the live install is compromised. Every page carries an injected, obfuscated
   `<script data-sc="…">`. This archive is a self-contained copy that makes no requests to the
   live site.
-- **Deploy:** this directory becomes the **document root of en.eitinger.cz**.
+- **Served at:** https://eitinger.cz/en/ (part of the Czech site's repository; see `../README.md`).
 
 ## Scope
 
@@ -13,18 +13,12 @@
   and the 2 footer pages (Partners, Contacts): 13 pages in total.
 - **No blog articles.** The homepage is a landing page, and the only post is the default,
   unlinked "Hello world!". So there is no `clanky/` directory and no article rewrite rule.
-- The CZ|EN switch still links to `http://www.eitinger.cz` (absolute, unchanged).
+- Root-relative links were prefixed with `/en/`, and the CZ|EN switch links to `/`.
 
 ## File map
 
-| Clean URL (original path) | File |
-|---|---|
-| `/` | `index.html` |
-| `/leo-eitinger` | `leo-eitinger.html` |
-| `/eitinger-famil` | `eitinger-famil.html` |
-| `/100th-anniversary` | `100th-anniversary.html` |
-| `/100th-anniversary/{programm,bust,conference,colloquium,film-cycle,book,exhibition}` | `100th-anniversary-<x>.html` |
-| `/partners`, `/contacts` | `partners.html`, `contacts.html` |
+Each page lives at `<original path>/index.html` under `en/`, for example `/100th-anniversary/bust`
+→ `/en/100th-anniversary/bust/` (`en/100th-anniversary/bust/index.html`).
 
 - `assets/…` mirrors `wp-content/`. The WP core block stylesheet is at `assets/wp-includes/…`.
 - `assets/_ext/www.eitinger.cz/wp-content/…` holds images that the English pages hot-linked
@@ -46,11 +40,8 @@
 
 ## Serving
 
-Serving requires **Apache** with `mod_rewrite` and `AllowOverride All`, **at the domain
-root**. `.htaccess` rewrites clean URLs internally, with `[END]` and no redirects. Unknown
-URLs return 404.
-
-`file://` and `php -S` will not resolve the clean URLs.
+See `../README.md`. Old en.eitinger.cz URLs work only if the subdomain is redirected to
+`https://eitinger.cz/en/` with the path kept.
 
 ## Known gaps
 
